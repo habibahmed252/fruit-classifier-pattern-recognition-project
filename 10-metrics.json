@@ -1,0 +1,89 @@
+{
+  "model": "SVM",
+  "classes": [
+    "Apple",
+    "Banana",
+    "Cherry",
+    "Grape",
+    "Kiwi",
+    "Lemon",
+    "Orange",
+    "Pear",
+    "Pineapple",
+    "Strawberry"
+  ],
+  "real_test_accuracy": 0.3055555555555556,
+  "real_test_images": 108,
+  "studio_test_accuracy": 0.9475,
+  "studio_test_images": 400,
+  "real_train_images": 1224,
+  "real_validation_images": 104,
+  "studio_train_images": 1500,
+  "per_class": {
+    "Apple": {
+      "precision": 0.217,
+      "recall": 0.333,
+      "f1": 0.263,
+      "support": 15
+    },
+    "Banana": {
+      "precision": 0.25,
+      "recall": 0.333,
+      "f1": 0.286,
+      "support": 15
+    },
+    "Cherry": {
+      "precision": 0.429,
+      "recall": 0.231,
+      "f1": 0.3,
+      "support": 13
+    },
+    "Grape": {
+      "precision": 0.357,
+      "recall": 0.385,
+      "f1": 0.37,
+      "support": 13
+    },
+    "Kiwi": {
+      "precision": 0.545,
+      "recall": 0.462,
+      "f1": 0.5,
+      "support": 13
+    },
+    "Lemon": {
+      "precision": 0.3,
+      "recall": 0.231,
+      "f1": 0.261,
+      "support": 13
+    },
+    "Orange": {
+      "precision": 0.273,
+      "recall": 0.273,
+      "f1": 0.273,
+      "support": 11
+    },
+    "Pear": {
+      "precision": 0.286,
+      "recall": 0.222,
+      "f1": 0.25,
+      "support": 9
+    },
+    "Pineapple": {
+      "precision": 0.2,
+      "recall": 0.25,
+      "f1": 0.222,
+      "support": 4
+    },
+    "Strawberry": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+    }
+  },
+  "clustering": {
+    "k": 10,
+    "adjusted_rand_index": 0.08108299006712714,
+    "silhouette": 0.10537506639957428
+  }
+}

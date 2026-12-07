@@ -1,0 +1,7 @@
+numpy==2.2.6
+pillow==12.3.0
+scikit-image==0.25.2
+scikit-learn==1.7.2
+joblib
+pandas
+streamlit==1.65.0
