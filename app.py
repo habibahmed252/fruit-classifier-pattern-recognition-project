@@ -21,7 +21,10 @@ st.set_page_config(page_title="Fruit Recognition", layout="wide")
 
 @st.cache_resource
 def load():
-    bundle = joblib.load(BASE / "10-models.joblib")
+    model_file = BASE / "models.joblib"
+    if not model_file.exists():
+        model_file = BASE / "10-models.joblib"  # the copy committed on 8 December
+    bundle = joblib.load(model_file)
     weights = ResNet18_Weights.DEFAULT
     backbone = resnet18(weights=weights).eval()
     backbone.fc = torch.nn.Identity()
