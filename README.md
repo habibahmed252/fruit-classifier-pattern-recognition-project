@@ -4,8 +4,8 @@
 
 Ten fruit classes, six models, one photo. The dashboard shows what each model picks for the same image, with the CNN as the model the app relies on, and an evaluation tab with the metrics behind it.
 
-![Prediction tab](12-predict.png)
-![Evaluation tab](13-evaluation.png)
+![The dashboard: ten classes, a photo, the pick with its runner-ups](1-12-predict-dark.png)
+![The evaluation numbers behind the models](2-13-evaluation-dark.png)
 
 ## Results
 
