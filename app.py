@@ -279,12 +279,31 @@ placeholder.markdown(class_grid(), unsafe_allow_html=True)
 
 st.markdown('<div class="sec"><h2>Try it</h2><p>Either path sends the same photo through the same models.</p></div>',
             unsafe_allow_html=True)
+if "cam_shot" not in st.session_state:
+    st.session_state.cam_shot = 0
+if "cam_photo" not in st.session_state:
+    st.session_state.cam_photo = None
+if "photo_source_seen" not in st.session_state:
+    st.session_state.photo_source_seen = None
+
 mode = st.radio("Photo source", ["Upload a photo", "Use the camera"], horizontal=True,
                 label_visibility="collapsed")
+if mode != st.session_state.photo_source_seen:
+    st.session_state.photo_source_seen = mode
+    st.session_state.cam_shot += 1
+    st.session_state.cam_photo = None
+
 if mode == "Use the camera":
-    source = st.camera_input("Take a photo of a fruit", help="Works on a phone browser: this opens the camera.")
-    if source is None:
+    shot = st.camera_input("Take a photo of a fruit", key=f"camera_{st.session_state.cam_shot}",
+                           help="Works on a phone browser: this opens the camera.")
+    if shot is not None:
+        # Keep the photo, then remount the widget so the live preview is back straight away.
+        st.session_state.cam_photo = shot.getvalue()
+        st.session_state.cam_shot += 1
+        st.rerun()
+    if st.session_state.cam_photo is None:
         st.caption("Point the camera at one fruit and take the shot.")
+    source = io.BytesIO(st.session_state.cam_photo) if st.session_state.cam_photo else None
 else:
     source = st.file_uploader("Choose a fruit photo", type=["jpg", "jpeg", "png", "webp"])
     if source is None:
