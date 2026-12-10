@@ -19,13 +19,13 @@ Held-out test set: 458 photos that no model ever trained on. Training: 2,566 pho
 | Naive Bayes | 0.434 | 0.472 | 0.440 | 0.431 |
 | KNN | 0.356 | 0.367 | 0.356 | 0.352 |
 
-K-Means is clustering, not classification, so it is scored with the adjusted Rand index: **0.016**, computed on the training features. That number says the ten groups it finds line up with the ten fruit labels almost by chance. The dashboard therefore shows only the group number for a photo. Naming a group with a fruit would need a post-hoc majority vote over the training photos inside that group, and no such mapping is stored with the saved model, so the app claims no fruit name for it.
+K-Means is clustering, not classification, so it is scored with the adjusted Rand index: **0.016**, computed on the training features. That number says the ten groups it finds line up with the ten fruit labels almost by chance. The dashboard names each group with the fruit that is most common inside it, using the post-hoc mapping in `kmeans_map.json`: the saved pipeline assigns a group to every training photo, and each group takes the majority true label among those photos. Overall purity (the share of a group's photos that carry that group's majority label) is **0.187**, against 0.111 if labels were handed out at random. Per-group purity runs from 0.126 to 0.475. This is a post-hoc mapping on an unsupervised grouping, not a classifier, and it carries no accuracy claim.
 
 ## What the CNN is: pretrained or from scratch
 
 The 93.0% row is **transfer learning**. A ResNet18 backbone pretrained on ImageNet turns each photo into an embedding, and a logistic-regression head fitted on our 3,024 photos makes the pick. The backbone was never trained on this dataset.
 
-`cnn.py` holds a small from-scratch CNN (two conv blocks) that was written for the comparison, but no run of it is stored in this repository, so this README quotes no number for it. Run `cnn.py` on the cleaned data if a measured figure is needed, save its report next to `metrics.json`, and quote that file.
+`cnn.py` holds a small from-scratch CNN (two conv blocks, 64x64 crops, 8 epochs, no pretrained weights). Run on the same split, with 2,566 photos to fit and the 458 test photos scored once, it reaches **0.585** accuracy and a macro F1 of **0.584**, against **0.930** for the transfer-learning model above. The full report, including the confusion matrix, is in `scratch_cnn.json`.
 
 Everything else in the table (SVM, Random Forest, Naive Bayes, KNN) is trained from scratch on handmade features.
 
@@ -86,6 +86,8 @@ streamlit run app.py
 | `app.py` | Streamlit dashboard: the ten classes, a photo uploaded or taken with the camera, the six models on that photo with runner-up candidates, and the evaluation numbers |
 | `10-models.joblib` | The six fitted models and the class list |
 | `metrics.json` | Accuracy, precision, recall and F1 per model, class list, class counts, K-Means ARI |
+| `scratch_cnn.json` | The measured from-scratch CNN run: accuracy 0.585, macro F1 0.584, per-class F1, confusion matrix, and the settings it ran with |
+| `kmeans_map.json` | The post-hoc name for each K-Means group, that group's purity, the overall purity and ARI |
 | `per_model.json` | Per-class report and confusion matrix for every model |
 | `requirements.txt` | Pinned dependencies |
 
