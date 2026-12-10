@@ -125,6 +125,10 @@ def load():
 
 
 bundle, backbone, prep, metrics, per_model, cluster_map = load()
+if cluster_map is None:  # read fresh, so a cached loader from before the file existed cannot hide it
+    _map_file = BASE / "kmeans_map.json"
+    if _map_file.exists():
+        cluster_map = json.loads(_map_file.read_text())
 classes = bundle["classes"]
 models = bundle["models"]
 best_model = metrics["best"]
