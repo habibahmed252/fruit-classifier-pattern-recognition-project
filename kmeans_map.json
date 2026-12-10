@@ -1,0 +1,182 @@
+{
+  "what": "Post-hoc mapping of each K-Means cluster to the fruit name most often found in it, measured on the training photos only.",
+  "method": "The saved K-Means pipeline (scale -> PCA 128 -> KMeans 10, random_state 42) predicts a cluster for each of the training photos; every cluster is then labelled with the majority true class among those photos.",
+  "purity_definition": "For one cluster: share of its training photos that carry the majority label. Overall purity: the weighted average across clusters.",
+  "train_images": 2566,
+  "ari": 0.016,
+  "purity": 0.187,
+  "chance_purity": 0.111,
+  "clusters": {
+    "0": {
+      "label": "Cherry",
+      "count": 425,
+      "purity": 0.151,
+      "true_labels": {
+        "Cherry": 64,
+        "Banana": 56,
+        "Watermelon": 50,
+        "Strawberry": 49,
+        "Pineapple": 38,
+        "Avocado": 37,
+        "Orange": 37,
+        "Apple": 34,
+        "Mango": 31,
+        "Kiwi": 29
+      }
+    },
+    "1": {
+      "label": "Apple",
+      "count": 187,
+      "purity": 0.385,
+      "true_labels": {
+        "Apple": 72,
+        "Orange": 32,
+        "Watermelon": 18,
+        "Avocado": 17,
+        "Kiwi": 16,
+        "Mango": 14,
+        "Cherry": 6,
+        "Strawberry": 6,
+        "Banana": 5,
+        "Pineapple": 1
+      }
+    },
+    "2": {
+      "label": "Cherry",
+      "count": 333,
+      "purity": 0.147,
+      "true_labels": {
+        "Cherry": 49,
+        "Pineapple": 43,
+        "Avocado": 42,
+        "Strawberry": 41,
+        "Mango": 40,
+        "Banana": 36,
+        "Watermelon": 33,
+        "Kiwi": 20,
+        "Orange": 17,
+        "Apple": 12
+      }
+    },
+    "3": {
+      "label": "Kiwi",
+      "count": 268,
+      "purity": 0.22,
+      "true_labels": {
+        "Kiwi": 59,
+        "Banana": 43,
+        "Watermelon": 33,
+        "Orange": 30,
+        "Avocado": 28,
+        "Apple": 20,
+        "Mango": 20,
+        "Strawberry": 17,
+        "Cherry": 14,
+        "Pineapple": 4
+      }
+    },
+    "4": {
+      "label": "Pineapple",
+      "count": 80,
+      "purity": 0.475,
+      "true_labels": {
+        "Pineapple": 38,
+        "Banana": 9,
+        "Cherry": 6,
+        "Mango": 6,
+        "Strawberry": 5,
+        "Watermelon": 5,
+        "Orange": 4,
+        "Avocado": 3,
+        "Kiwi": 3,
+        "Apple": 1
+      }
+    },
+    "5": {
+      "label": "Cherry",
+      "count": 451,
+      "purity": 0.126,
+      "true_labels": {
+        "Cherry": 57,
+        "Strawberry": 56,
+        "Mango": 55,
+        "Kiwi": 52,
+        "Banana": 47,
+        "Orange": 43,
+        "Watermelon": 39,
+        "Avocado": 37,
+        "Pineapple": 37,
+        "Apple": 28
+      }
+    },
+    "6": {
+      "label": "Avocado",
+      "count": 265,
+      "purity": 0.151,
+      "true_labels": {
+        "Avocado": 40,
+        "Watermelon": 37,
+        "Kiwi": 36,
+        "Banana": 32,
+        "Mango": 27,
+        "Orange": 23,
+        "Strawberry": 21,
+        "Apple": 17,
+        "Cherry": 16,
+        "Pineapple": 16
+      }
+    },
+    "7": {
+      "label": "Cherry",
+      "count": 152,
+      "purity": 0.257,
+      "true_labels": {
+        "Cherry": 39,
+        "Avocado": 22,
+        "Banana": 17,
+        "Watermelon": 17,
+        "Kiwi": 13,
+        "Strawberry": 11,
+        "Orange": 10,
+        "Apple": 9,
+        "Pineapple": 9,
+        "Mango": 5
+      }
+    },
+    "8": {
+      "label": "Avocado",
+      "count": 329,
+      "purity": 0.146,
+      "true_labels": {
+        "Avocado": 48,
+        "Orange": 43,
+        "Kiwi": 41,
+        "Mango": 41,
+        "Watermelon": 37,
+        "Strawberry": 30,
+        "Banana": 27,
+        "Cherry": 26,
+        "Apple": 21,
+        "Pineapple": 15
+      }
+    },
+    "9": {
+      "label": "Kiwi",
+      "count": 76,
+      "purity": 0.197,
+      "true_labels": {
+        "Kiwi": 15,
+        "Banana": 11,
+        "Avocado": 9,
+        "Pineapple": 9,
+        "Mango": 8,
+        "Watermelon": 8,
+        "Cherry": 6,
+        "Strawberry": 5,
+        "Orange": 4,
+        "Apple": 1
+      }
+    }
+  },
+  "note": "K-Means is an unsupervised grouping, not a classifier. This map only names the group; it makes no accuracy claim and is not a trained classifier's prediction."
+}
