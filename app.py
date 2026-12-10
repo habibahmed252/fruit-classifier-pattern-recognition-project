@@ -93,6 +93,8 @@ CSS = f"""
   div[data-testid="stRadio"] label p {{ font-size: .88rem; color: {INK}; }}
   div[data-testid="stImage"] img {{ border-radius: 12px; max-height: 400px; object-fit: contain; }}
   div[data-testid="stExpander"] details {{ border: 1px solid {LINE}; border-radius: 12px; background: {CARD}; }}
+  .foot {{ margin: 2.4rem 0 .5rem; text-align: center; font-size: .72rem; font-weight: 400;
+    letter-spacing: .04em; color: #4C7A5E; }}
   [data-testid="stAppDeployButton"] {{ display: none; }}
   header[data-testid="stHeader"] {{ background: transparent; }}
   footer, #MainMenu {{ visibility: hidden; }}
@@ -403,3 +405,5 @@ for name in [m["model"] for m in metrics["rows"]]:
     with st.expander(f"{name} · confusion matrix (rows = truth, columns = prediction)"):
         st.dataframe(pd.DataFrame(per_model[name]["confusion"], index=classes, columns=classes),
                      width="stretch")
+
+st.markdown('<div class="foot">developed | Habiba Ahmed</div>', unsafe_allow_html=True)
