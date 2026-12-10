@@ -335,7 +335,8 @@ else:
         """, unsafe_allow_html=True)
 
     st.markdown('<div class="sec"><h2>All six models on this photo</h2><p>Same input, six different methods. '
-                'Five are classifiers; K-Means only groups the photo and carries no fruit name.</p></div>',
+                'Five are classifiers; K-Means only groups the photo, and the name beside it is the majority fruit in '
+                'that group, not a prediction.</p></div>',
                 unsafe_allow_html=True)
     rows = []
     for row in picks:
