@@ -1,5 +1,7 @@
 # Fruit Recognition
 
+**Live demo:** https://fruit-classifier-pattern-recognition-project-odhspqhxvfjetpmhn.streamlit.app/ - upload a photo or take one with the camera, and the six models name the fruit.
+
 Ten fruit classes, six models, one photo. The dashboard shows what each model picks for the same image, with the CNN as the model the app relies on, and an evaluation tab with the metrics behind it.
 
 ![Prediction tab](12-predict.png)
@@ -17,15 +19,15 @@ Held-out test set: 458 photos that no model ever trained on. Training: 2,566 pho
 | Naive Bayes | 0.434 | 0.472 | 0.440 | 0.431 |
 | KNN | 0.356 | 0.367 | 0.356 | 0.352 |
 
-K-Means is clustering, not classification, so it is scored with the adjusted Rand index: **0.016**, computed on the training features. It is shown in the dashboard for comparison only.
+K-Means is clustering, not classification, so it is scored with the adjusted Rand index: **0.016**, computed on the training features. That number says the ten groups it finds line up with the ten fruit labels almost by chance. The dashboard therefore shows only the group number for a photo. Naming a group with a fruit would need a post-hoc majority vote over the training photos inside that group, and no such mapping is stored with the saved model, so the app claims no fruit name for it.
 
 ## What the CNN is: pretrained or from scratch
 
 The 93.0% row is **transfer learning**. A ResNet18 backbone pretrained on ImageNet turns each photo into an embedding, and a logistic-regression head fitted on our 3,024 photos makes the pick. The backbone was never trained on this dataset.
 
-A CNN trained **from scratch** on the same photos reaches about **47%** - a small two-block convolutional network in the same comparison (`cnn.py`). That is the realistic ceiling for a dataset of this size; a from-scratch CNN needs hundreds of thousands of images to compete with a pretrained backbone.
+`cnn.py` holds a small from-scratch CNN (two conv blocks) that was written for the comparison, but no run of it is stored in this repository, so this README quotes no number for it. Run `cnn.py` on the cleaned data if a measured figure is needed, save its report next to `metrics.json`, and quote that file.
 
-Both numbers are stated on purpose. If the requirements call for a CNN trained from scratch, quote 47%. If a pretrained backbone is allowed, quote 93%. Everything else in the table (SVM, Random Forest, Naive Bayes, KNN) is trained from scratch on handmade features.
+Everything else in the table (SVM, Random Forest, Naive Bayes, KNN) is trained from scratch on handmade features.
 
 ## Classes and counts
 
@@ -79,9 +81,9 @@ streamlit run app.py
 | `clean_data.py` | Deduplicates the raw Kaggle download by hash (md5 + dhash), normalises the class folders, writes the cleaned 70/15/15 tree |
 | `train.py` | The whole training chain: split, handmade features, ResNet18 embeddings, the six models, `splits.json`, `metrics.json`, `per_model.json`, `models.joblib` |
 | `features.py` | Cuts the fruit out of the photo, then builds the handmade feature vector: colour histograms, HOG texture, colour layout, shape |
-| `cnn.py` | The small from-scratch CNN (two conv blocks) used for the 47% comparison |
+| `cnn.py` | The small from-scratch CNN (two conv blocks) kept for the pretrained-versus-scratch comparison |
 | `splits.json` | Every photo, its class and its split (train / val / test), plus the counts per class |
-| `app.py` | Streamlit dashboard: Predict tab (six models on one photo) and Evaluation tab (metrics, per-class report, confusion matrices) |
+| `app.py` | Streamlit dashboard: the ten classes, a photo uploaded or taken with the camera, the six models on that photo with runner-up candidates, and the evaluation numbers |
 | `10-models.joblib` | The six fitted models and the class list |
 | `metrics.json` | Accuracy, precision, recall and F1 per model, class list, class counts, K-Means ARI |
 | `per_model.json` | Per-class report and confusion matrix for every model |
