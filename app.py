@@ -406,4 +406,4 @@ for name in [m["model"] for m in metrics["rows"]]:
         st.dataframe(pd.DataFrame(per_model[name]["confusion"], index=classes, columns=classes),
                      width="stretch")
 
-st.markdown('<div class="foot">developed | Habiba Ahmed</div>', unsafe_allow_html=True)
+st.markdown('<div class="foot">Team Corex</div>', unsafe_allow_html=True)
